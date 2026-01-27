@@ -1,23 +1,17 @@
-import vuetify, { transformAssetUrls } from 'vite-plugin-vuetify'
 export default defineNuxtConfig({
-  //...
-  build: {
-    transpile: ['vuetify'],
-  },
+  // Fixes the "Sign In" button and refresh issues
+  ssr: false, 
+
   modules: [
-    (_options, nuxt) => {
-      nuxt.hooks.hook('vite:extendConfig', (config) => {
-        // @ts-expect-error
-        config.plugins.push(vuetify({ autoImport: true }))
-      })
-    },
-    //...
+    'vuetify-nuxt-module',
+    '@nuxtjs/strapi'
   ],
-  vite: {
-    vue: {
-      template: {
-        transformAssetUrls,
-      },
-    },
+
+  strapi: {
+    url: 'http://localhost:1337', // Ensure your Strapi is running on this port
+    prefix: '/api',
+    version: 'v4',
   },
+
+  devtools: { enabled: true }
 })
